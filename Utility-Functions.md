@@ -34,7 +34,7 @@ Returns whether or not the active item should be displayed under normal circumst
 - `itemID`: The numerical collectible ID to check against.
 - `slot`: The ActiveSlot that the `itemID` should belong in. Will have an additional check if you provide a pocket slot.
 
-### HudHelper.GetActiveHUDOffset(`EntityPlayer` player, `integer` playerHUDIndex, `ActiveSlot` slot)
+### HudHelper.GetActiveHUDOffset(`EntityPlayer` player, `integer` playerHUDIndex, `ActiveSlot` slot): Vector
 
 Returns the offset where active items should start relative to HudHelper.GetHUDPosition
 
@@ -42,26 +42,26 @@ Returns the offset where active items should start relative to HudHelper.GetHUDP
 - `playerHUDIndex`: Must be an integer 1-4 to determine which corner of the HUD it should offset for. In numerical order, it's top left, top right, bottom left, bottom right.
 - `slot`: The ActiveSlot to get the position for.
 
-### HudHelper.GetExtraHUDPadding(`EntityPlayer` player, `string` | `HUDInfo` nameOrHUD)
+### HudHelper.GetExtraHUDPadding(`EntityPlayer` player, `string` | `HUDInfo` nameOrHUD): Vector
 
 Returns the amount of X and Y coordinate padding that affects other HUD elements that render after it.
 
 - `player`: The EntityPlayer to reference for determining adjustments to the Y padding
 - `nameOrHUD`: Can be a string for the name of the HUD or the table that contains the HUD element's information to extract its padding variables
 
-### HudHelper.GetHealthHUDOffset(`integer` playerHUDIndex)
+### HudHelper.GetHealthHUDOffset(`integer` playerHUDIndex): Vector
 
 Returns the offset where health should start relative to HudHelper.GetHUDPosition
 
 - `playerHUDIndex`: Must be an integer 1-4 to determine which corner of the HUD it should offset for. In numerical order, it's top left, top right, bottom left, bottom right.
 
-### HudHelper.GetStrawmanHealthHUDOffset(`EntityPlayer` player)
+### HudHelper.GetStrawmanHealthHUDOffset(`EntityPlayer` player): Vector
 
 Returns the offset where health should start relative to the player's position. Meant for use with Strawmen-like players
 
 - `player`: The EntityPlayer to reference for determining heart position.
 
-### HudHelper.GetPocketHUDOffset(`EntityPlayer` player)
+### HudHelper.GetPocketHUDOffset(`EntityPlayer` player): Vector
 
 Returns the offset where health should start relative to HudHelper.GetHUDPosition
 
