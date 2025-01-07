@@ -12,4 +12,5 @@ Setting up the library is simple. If you look at the main code of this repositor
 ***
 ## Tutorials
 
-* [Nothing here yet](https://github.com/BenevolusGoat/hud-helper/wiki/)
+* [Registering HUD Elements](https://github.com/BenevolusGoat/hud-helper/wiki/Registering-HUD-Elements)
+* [Utility Functions](https://github.com/BenevolusGoat/hud-helper/wiki/Utility-Functions)
