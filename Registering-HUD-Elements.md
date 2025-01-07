@@ -68,7 +68,7 @@ HudHelper.HUDLayout = {
 }
 ```
 
-## Un-registering a HUD element 
+## Removing a HUD element 
 
 Unregistration is as easy as registration. Simply use the following function:
 
