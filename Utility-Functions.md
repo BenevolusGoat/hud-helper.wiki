@@ -67,7 +67,7 @@ Returns the offset where health should start relative to HudHelper.GetHUDPositio
 
 - `player`: The EntityPlayer to determine pocket position. Used instead of playerHUDIndex as position can be offset differently if its a normal active or a regular pocket item, as well as in Repentance Plus to be offset by additional trinkets.
 
-### HudHelper.RenderChargeBar(`Sprite` HUDSprite`, `number` charge, `number` maxCharge, `Vector` position)
+### HudHelper.RenderChargeBar(`Sprite` HUDSprite, `number` charge, `number` maxCharge, `Vector` position)
 
 Used for rendering chargebars with ease, automatically handling animations exactly as a normal chargebar
 
