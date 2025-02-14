@@ -33,19 +33,48 @@ Finally, HUDType. This is an enum (`HudHelper.HUDType`) that determines the cate
   - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, maxColumns: integer)`
 - `POCKET`: Has additional parameters to OnRender:
   - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: integer, scale: integer)`
-- `EXTRA`: Has two additional parameters.
+- `EXTRA`: Has two additional variables.
   - YPadding `integer | fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout): integer`: The height of the HUD element. This is used to calculate the padding between HUD elements.
   - XPadding `integer | table<integer, integer>` @An X offset to your HUD element. Can be a single number or a specific offset for each offset, index by player HUD index (1-4).
-
-This enum and the others can be seen below:
+- `ACTIVE_ID`: Has an additional variables, additional parameters to OnRender, and adjustments to Name, Priority, and Condition
+  - Name `nil`
+  - Priority `nil`
+  - ItemID CollectibleType
+  - Condition (Optional) `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout): boolean`
+  - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: number, scale: number, itemID: CollectibleType, slot: ActiveSlot?)`
+- `TRINKET_ID`: Has an additional variables, additional parameters to OnRender, and adjustments to Name, Priority, and Condition
+  - Name `nil`
+  - Priority `nil`
+  - ItemID TrinketType
+  - Condition (Optional) `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout): boolean`
+  - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: number, scale: number, itemID: TrinketType, slot: integer?)`
+- `CARD_ID`: Has an additional variables, additional parameters to OnRender, and adjustments to Name, Priority, and Condition
+  - Name `nil`
+  - Priority `nil`
+  - ItemID Card
+  - Condition (Optional) `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout): boolean`
+  - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: number, scale: number, itemID: Card)`
+- `PILL_ID`: Has an additional variables, additional parameters to OnRender, and adjustments to Name, Priority, and Condition
+  - Name `nil`
+  - Priority `nil`
+  - ItemID PillColor
+  - Condition (Optional) `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout): boolean`
+  - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: number, scale: number, itemID: PillColor)`
+  
 
 ```lua
 HudHelper.HUDType = {
-	BASE = 0, --Top left corner of each HUD
-	ACTIVE = 1, --Renders on every active item
-	HEALTH = 2, --Location of the first heart of each HUD
-	POCKET = 3, --Renders on the primary pocket item slot of each HUD
-	EXTRA = 4 --For any miscellaneous HUD elements per-player. Renders below/above the player's health
+	BASE = 0,   		--Top left corner of each HUD
+	ACTIVE = 1, 		--Renders on every active item
+	HEALTH = 2, 		--Location of the first heart of each HUD
+	POCKET = 3, 		--Renders on the primary pocket item slot of each HUD
+	TRINKET = 4,		--Renders on every trinket
+	EXTRA = 5,  		--For any miscellaneous HUD elements per-player. Renders below/above the player's health
+	ACTIVE_ID = 6, 		--Like ACTIVE, but for specific collectible IDs instead of slots
+	TRINKET_ID = 7, 	--Like TRINKET, but for specific trinket IDs instead of slots
+	CARD_ID = 8, 		--Like POCKET, but for specific card IDs instead of slots
+	PILL_ID = 9, 		--Like POCKET, but for specific pill IDs instead of slots
+	NUM_TYPES = 10
 }
 
 HudHelper.Priority = {
