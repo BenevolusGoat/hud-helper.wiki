@@ -23,45 +23,57 @@ Explaining some of the parameters seen in Condition and OnRender:
 - `hudLayout`: Uses the `HudHelper.HUDLayout` enum. Different layouts come with different positioning for various HUD elements.
 - `position`: The render position for your specified HUD element.
 
+## HUDTypes
+
 Finally, HUDType. This is an enum (`HudHelper.HUDType`) that determines the category your HUD Element is meant for. OnRender and Condition's parameters and when your element renders may be different depending on the type.
 
-- `BASE`: No extra parameters.
-- `ACTIVE`: Has additional parameters to Condition and OnRender.
+### BASE
+No extra parameters.
+
+### ACTIVE
+Has additional parameters to Condition and OnRender.
   - Condition `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, slot: ActiveSlot): boolean`
-  - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: integer, scale: integer, slot: ActiveSlot)`
-- `HEALTH`: Has additional parameters to OnRender. NOTE: playerHUDIndex can return -1 as this is the only type that can run for strawmen.
-  - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, maxColumns: integer)`
-- `POCKET`: Has additional parameters to OnRender:
-  - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: integer, scale: integer)`
-- `EXTRA`: Has two additional variables.
+  - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: float, scale: float, slot: ActiveSlot, chargebarPosition: Vector)`
+
+### HEALTH
+Has additional parameters to OnRender. NOTE: playerHUDIndex can return -1 as this is the only type that can run for strawmen.
+  - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, maxColumns: integer, alpha: float, mainPlayer: EntityPlayer?)` (If the The Forgotten's inactive form is being passed in the `player` argument, `mainPlayer` returns the active form. `nil` otherwise)
+### POCKET
+Has additional parameters to OnRender:
+  - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: float, scale: float)`
+### EXTRA
+Has two additional variables.
   - YPadding `integer | fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout): integer`: The height of the HUD element. This is used to calculate the padding between HUD elements.
   - XPadding `integer | table<integer, integer>` @An X offset to your HUD element. Can be a single number or a specific offset for each offset, index by player HUD index (1-4).
-- `ACTIVE_ID`: Has an additional variables, additional parameters to OnRender, and adjustments to Name, Priority, and Condition
+### ACTIVE_ID
+Has an additional variables, additional parameters to OnRender, and adjustments to Name, Priority, and Condition
   - Name `nil`
   - Priority `nil`
   - ItemID CollectibleType
   - Condition (Optional) `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout): boolean`
   - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: number, scale: number, itemID: CollectibleType, slot: ActiveSlot?)`
-- `TRINKET_ID`: Has an additional variables, additional parameters to OnRender, and adjustments to Name, Priority, and Condition
+### TRINKET_ID
+Has an additional variables, additional parameters to OnRender, and adjustments to Name, Priority, and Condition
   - Name `nil`
   - Priority `nil`
   - ItemID TrinketType
   - Condition (Optional) `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout): boolean`
   - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: number, scale: number, itemID: TrinketType, slot: integer?)`
-- `CARD_ID`: Has an additional variables, additional parameters to OnRender, and adjustments to Name, Priority, and Condition
+### CARD_ID
+Has an additional variables, additional parameters to OnRender, and adjustments to Name, Priority, and Condition
   - Name `nil`
   - Priority `nil`
   - ItemID Card
   - Condition (Optional) `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout): boolean`
   - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: number, scale: number, itemID: Card)`
-- `PILL_ID`: Has an additional variables, additional parameters to OnRender, and adjustments to Name, Priority, and Condition
+### PILL_ID
+Has an additional variables, additional parameters to OnRender, and adjustments to Name, Priority, and Condition
   - Name `nil`
   - Priority `nil`
   - ItemID PillColor
   - Condition (Optional) `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout): boolean`
   - OnRender `fun(player: EntityPlayer, playerHUDIndex: integer, hudLayout: HUDLayout, position: Vector, alpha: number, scale: number, itemID: PillColor)`
   
-
 ```lua
 HudHelper.HUDType = {
 	BASE = 0,   		--Top left corner of each HUD
