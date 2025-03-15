@@ -38,12 +38,12 @@ function MyMod:PostPlayerRender(player, offset)
     local pData = player:GetData()
     local charge = pData.MyMod_Charge
         
-        -- don't want to render chargebar if not charging
+    -- don't want to render chargebar if not charging
     if not charge or charge == 0 then
         return
     end
 
-        -- initialize a chargebar sprite if we haven't yet
+    -- initialize a chargebar sprite if we haven't yet
     if not pData.MyMod_ChargeBar then
         pData.MyMod_ChargeBar = Sprite()
         pData.MyMod_ChargeBar:Load("gfx/chargebar.anm2", true)
