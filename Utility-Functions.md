@@ -22,7 +22,7 @@ Returns the offset where extra HUD elements should start relative to HudHelper.G
 
 ### HudHelper.GetItemSpecificOffset(`CollectibleType` itemID): Vector
 
-Returns an offset specific to certain items. As of right now, this only accounts for Jar of Flies. Otherwise, returns Vector(0, 0)
+Returns an offset specific to certain items. Otherwise, returns Vector(0, 0)
 
 - `itemID`: The numberical collectible ID of the item.
 
