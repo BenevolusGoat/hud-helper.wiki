@@ -107,7 +107,7 @@ HudHelper.IconType = {
 }
 ```
 
-### HudHelper.RenderHUDItem(`string` spritePath, `Vector` pos, `number` scale, `number` alpha, `boolean?` isGolden, `boolean?` renderShadow)
+### HudHelper.RenderHUDItem(`string` spritePath, `Vector` pos, `number` scale, `number` alpha, `boolean?` isGolden, `boolean?` renderShadow, `boolean?` renderOutline)
 
 A straight forward method of rendering an active item or trinket. A single sprite is used that constantly swaps its sprite if this function is used more than once. Used in tandem with the provided `hudhelper_hud_item.anm2` file. Without REPENTOGON, if using the `isGolden` boolean, will also require the `hudhelper_hud_golden_item.anm2` file
 
@@ -117,3 +117,4 @@ A straight forward method of rendering an active item or trinket. A single sprit
 - `alpha`: Alpha of the sprite. 1 is fully opaque, 0 is fully invisible
 - `isGolden`: Optional. Puts a golden shine on the sprite
 - `renderShadow`: Optional. Renders a 50% transparent, slightly offset shadow behind the original sprite
+- `renderOutline`: Optional. Renders a white outline around the HUD sprite, intended for active items that have enough charge to be used.
